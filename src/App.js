@@ -3,11 +3,29 @@ import React, { useEffect, useState } from 'react';
 import * as d3 from 'd3';
 import Treemap from './Treemap';
 
-const GAMESDATA = 'https://cdn.freecodecamp.org/testable-projects-fcc/data/tree_map/video-game-sales-data.json';
+const DATASETS = {
+  videogames: {
+    url: 'https://cdn.freecodecamp.org/testable-projects-fcc/data/tree_map/video-game-sales-data.json',
+    title: 'Video Game Sales',
+    description: 'Top 100 Most Sold Video Games Grouped by Platform'
+  },
+  movies: {
+    url: 'https://cdn.freecodecamp.org/testable-projects-fcc/data/tree_map/movie-data.json',
+    title: 'Movie Sales',
+    description: 'Top 100 Highest Grossing Movies Grouped by Genre'
+  },
+  kickstarter: {
+    url: 'https://cdn.freecodecamp.org/testable-projects-fcc/data/tree_map/kickstarter-funding-data.json',
+    title: 'Kickstarter Funding',
+    description: 'Top 100 Most Pledged Kickstarter Campaigns Grouped by Category'
+  }
+};
+
 
 function App() {
 
-  const [gamesData, setGamesData] = useState(null);
+  const [data, setData] = useState(null);
+  const [datasetKey, setDatasetKey] = useState('videogames');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -16,14 +34,10 @@ function App() {
     const fetchData = async() => {
 
       try {
-        const gamesDataResponse = await d3.json(GAMESDATA);
-        console.log(gamesDataResponse); // { name, children[{ name, category, value }] }
-
-        if (!gamesDataResponse) {
-          setError("Não foi possivel carregar os dados da API");
-        } else {
-          setGamesData(gamesDataResponse);
-        }
+        setLoading(true);
+        const response = await d3.json(DATASETS[datasetKey].url);
+        setData(response);
+        setError(null);
       } catch (error) {
         setError("Erro ao carregar os dados da API");
       } finally {
@@ -31,28 +45,26 @@ function App() {
       }
     };
     fetchData();
-  }, []);
+  }, [datasetKey]);
 
   return (
     <>
       <nav id='navbar'>
-        <a href="?data=videogames">Video Game Data Set </a>
+        <button onClick={() => setDatasetKey('videogames')}>Video Game Data Set </button>
         |
-        <a href="?data=movies"> Movie Data Set </a>
+        <button onClick={() => setDatasetKey('movies')}> Movie Data Set </button>
         |
-        <a href="?data=KickStarter Data Set"> Kicstarter Data Set </a>
+        <button onClick={() => setDatasetKey('kickstarter')}> Kicstarter Data Set </button>
       </nav>
 
       <main id='main'>
-
-        <h1>Video Game Sales</h1>
-        <div id='description'>Top 100 Most Sold Video Games Grouped by Platform</div>
+        <h1 id='title'>{DATASETS[datasetKey].title}</h1>
+        <div id='description'>{DATASETS[datasetKey].description}</div>
 
         {loading && <p>Carregando dados...</p>}
         {error && <p style={{color: 'red'}}>{error}</p>}
 
-        {gamesData && <Treemap data={gamesData}/>}
-
+        {!loading && data && <Treemap data={data}/>}
       </main>
     </>
   );

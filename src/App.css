@@ -5,6 +5,16 @@
   gap: 20px;
 }
 
+#navbar button {
+  background: none;
+  border: none;
+  color: blue;
+  text-decoration: underline;
+  cursor: pointer;
+  margin: 0 10px;
+  font-size: 1rem;
+}
+
 #main {
   display: flex;
   flex-direction: column;

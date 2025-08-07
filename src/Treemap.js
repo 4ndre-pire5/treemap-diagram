@@ -102,9 +102,7 @@ function Treemap({ data }) {
       });
     }
 
-    // ====================
-    // ===== Legenda 3 colunas
-    // ====================
+    //  Legenda 3 colunas
     const cols = 3;
     const itemWidth = 150;
     const itemHeight = 25;
