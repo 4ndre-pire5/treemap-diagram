@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/treemap-diagram/static/css/main.96e917c8.css",
+    "main.js": "/treemap-diagram/static/js/main.9b05e062.js",
+    "index.html": "/treemap-diagram/index.html",
+    "main.96e917c8.css.map": "/treemap-diagram/static/css/main.96e917c8.css.map",
+    "main.9b05e062.js.map": "/treemap-diagram/static/js/main.9b05e062.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.96e917c8.css",
+    "static/js/main.9b05e062.js"
+  ]
+}
